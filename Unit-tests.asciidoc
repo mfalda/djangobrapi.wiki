@@ -1,0 +1,157 @@
+### Calls: OK
+
+	* Call Search: /brapi/v1/calls?datatype={dataFile}&pageSize={pageSize}&page={page}
+		- [x] works
+
+
+### Crops: OK
+
+	* List supported crops: /brapi/v1/crops?pageSize={pageSize}&page={page} 
+		- [x] works
+
+
+### GenomeMaps: ~OK
+
+	* List of Genome Maps: /brapi/v1/maps?species={speciesId}&pageSize={pageSize}&page={page}&type={type}
+		- [x] works
+	* Genome Map Details: /brapi/v1/maps/{mapDbId}
+		- [>] different output
+	* Genome Map Data: /brapi/v1/maps/{mapDbId}/positions?linkageGroupId={linkageGroupId}&linkageGroupId={linkageGroupId}&pageSize={pageSize}&page={page}
+		- [x] works
+	* Genome Map Data by range on linkageGroup: /brapi/v1/maps/{mapDbId}/positions/{linkageGroupId}?min={min}&max={max}&pageSize={pageSize}&page={page} 
+		- [x] works (linkageGroupId is redundant)
+
+
+### Germplasm
+
+	* Germplasm Details by germplasmDbId: /brapi/v1/germplasm/{germplasmDbId}
+		- [x] works
+	* Germplasm Details List by studyDbId: /brapi/v1/studies/{studyDbId}/germplasm?pageSize=20&page=1
+		- [ ] **This might be redundant. Replaced by similar call in study section.**
+	* Germplasm Markerprofiles: /brapi/v1/germplasm/{id}/markerprofiles
+		- [x] works
+	* Germplasm Pedigree: /brapi/v1/germplasm/{germplasmDbId}/pedigree?notation=purdy
+		- [>] works (TODO: deal with "notation" parameter)
+	* Germplasm Search: /brapi/v1/germplasm-search?germplasmName={germplasmName}&germplasmDbId={germplasmDdId}&germplasmPUI={germplasmPUI}&pageSize={pageSize}&page={page} & [POST]
+		- [>] works (taxonIds structure is different)
+		- [>] works
+
+
+### GermplasmAttributes: ~OK
+
+	* Germplasm attribute values by germplasmDbId: /brapi/v1/germplasm/{germplasmDbId}/attributes?attributeList={attributeDbId},{attributeDbId}&pageSize={pageSize}&page={page}
+		- [>] works (missing "germplasmDbId" outside the "data" block)
+	* List attribute categories: /brapi/v1/attributes/categories?pageSize={pageSize}&page={page}
+		- [x] works
+	* List attributes available: /brapi/v1/attributes?attributeCategoryDbId={attributeCategoryDbId}&pageSize={pageSize}&page={page}
+		- [x] works (attributeCategoryName is missing, but also in the documentation)
+
+
+### Locations: OK
+
+	* List Locations: /brapi/v1/locations?locationType={locationType}&pageSize={pageSize}&page={page}
+		- [x] works
+	* Location Details: /brapi/v1/locations/{locationDbId}
+		- [x] works
+
+
+### MarkerProfiles
+
+	* Allele Matrices: /brapi/v1/allelematrices?studyDbId={studyDbId}
+		- [x] works (not present in the https://brapi.docs.apiary.io/#reference/markerprofiles[official website])
+	* MarkerProfile Allele Matrix: /brapi/v1/allelematrix-search?unknownString=&sepPhased=&sepUnphased=&expandHomozygotes=&markerprofileDbId=100&markerprofileDbId=101&markerDbId=322&markerDbId=418&format=&pageSize=&page= & [POST]
+		- [x] works
+	* Markerprofile data: /brapi/v1/markerprofiles/{markerprofileDbId}?unknownString=&sepPhased=&sepUnphased=&expandHomozygotes=&pageSize=&page=  
+		- [x] works
+	* Markerprofile search: /brapi/v1/markerprofiles?germplasm={germplasmDbId}&studyDbId={studyDbId}&sample={sampleDbId}&extract={extractDbId}&method={methodDbId}&pageSize={pageSize}&page={page} & [POST]
+		- [x] works
+
+
+### Markers: OK
+
+	* Marker Details by markerDbId: /brapi/v1/markers/{markerDbId}
+		- [x] works
+	* Markers Search: /brapi/v1/markers?name={name}&type={type}&matchMethod={matchMethod}&include={synonyms}&pageSize={pageSize}&page={page}
+		- [x] works
+
+
+### ObservationVariables: OK
+
+	* Variable data type list: /brapi/v1/variables/datatypes&pageSize={pageSize}&page={page}
+		- [x] works
+	* Variable details: /brapi/v1/variables/{observationVariableDbId}
+		- [x] works
+	* Variable list: /brapi/v1/variables?page={page}&pageSize={pageSize}&traitClass={traitClass}
+		- [x] works
+	* Variable ontology list: /brapi/v1/ontologies?page={page}&pageSize={pageSize}
+		- [x] works
+	* Variable search: /brapi/v1/variables-search [POST]
+		- [x] works
+
+
+### Phenotypes: OK
+
+	* Phenotype Search: /brapi/v1/phenotypes-search [POST]
+		- [x] works
+	* Save Phenotypes for Many Studies: /brapi/v1/phenotypes [POST]
+		- [ ] NOT IMPLEMENTED
+
+### Programs: OK
+
+	* Program list: /brapi/v1/programs?programName={programName}&abbreviation={abbreviation}&pageSize={pageSize}&page={page}
+		- [x] works
+	* Program Search: /brapi/v1/programs-search [POST]
+		- [x] works
+
+
+### Samples: OK
+
+	* Retrieve sample metadata: /brapi/v1/samples/{sampleId}
+		- [x] works
+	* Take a Sample: /brapi/v1/samples [PUT]
+		- [ ] NOT IMPLEMENTED
+
+### Studies
+
+	* Get Observation Units by observation variable ids: /brapi/v1/studies/{studyDbId}/observations?observationVariableDbIds={observationVariableDbIds}&pageSize={pageSize}&page={page}
+		- [x] works
+	* List Observation Levels: /brapi/v1/observationLevels?&pageSize={pageSize}&page={page}
+		- [x] works
+	* List Seasons: /brapi/v1/seasons?year={year}&pageSize={pageSize}&page={page}
+		- [x] works
+	* Search Studies: /brapi/v1/studies-search?studyType={studyType}&seasonDbId={seasonDbId}&locationDbId={locationDbId}&programDbId={programDbId}&germplasmDbIds={germplasmDbIds}&observationVariableDbIds={observationVariableDbIds}&pageSize={pageSize}&page={page}&active={active}&sortBy={sortBy}&sortOrder={sortOrder} & [POST]
+		- [x] tests
+	* List Study Types: /brapi/v1/studyTypes?pageSize={pageSize}&page={page}
+		- [x] works
+	* Observation Unit Details: /brapi/v1/studies/{studyDbId}/observationunits?observationLevel={observationLevel}&pageSize={pageSize}&page={page}
+		- [x] tests
+	* Plot Layout Details: /brapi/v1/studies/{studyDbId}/layout?pageSize={pageSize}&page={page}
+		- [x] works
+	* Save Observation Unit Phenotypes [POST]
+		- [ ] NOT IMPLEMENTED
+	* Study Details: /brapi/v1/studies/{studyDbId}
+		- [x] tests
+	* Study Germplasm Details: /brapi/v1/studies/{studyDbId}/germplasm?pageSize={pageSize}&page={page} (similar to List Germplasm, just constrained by study,  which is NOT a field of Germplasm)
+		- [x] tests
+	* Study Observation Units as a Table: /brapi/v1/studies/{studyDbId}/table (similar to Phenotype or Study Plot Layout)
+		- [ ] NOT IMPLEMENTED
+	* Save study Observation Units as table [POST]
+		- [ ] NOT IMPLEMENTED
+	* Study Observation Variables: /brapi/v1/studies/{studyDbId}/observationVariables (similar to List Variables, just constrained by study, related to studyObsUnit)
+		- [ ] tests
+
+
+### Traits: OK
+
+	* List all Traits: /brapi/v1/traits?pageSize={pageSize}&page={page}
+		- [x] works
+	* Trait Details: /brapi/v1/traits/{traitDbId}
+		- [x] works
+
+
+### Trials
+
+	* Get Trial By Id: /brapi/v1/trials/{trialDbId}
+		- [x] works
+	* Get List of Trial Summaries: /brapi/v1/trials?programDbId={programDbId}&locationDbId={locationDbId}&pageSize={pageSize}&page={page}&active={active}&sortBy={sortBy}&sortOrder={sortOrder}
+		- [x] works
