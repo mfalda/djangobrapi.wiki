@@ -15,11 +15,11 @@
 	* List of Genome Maps: /brapi/v1/maps?species={speciesId}&pageSize={pageSize}&page={page}&type={type}
 		- [x] validated
 	* Genome Map Details: maps/{mapDbId}
-		- [X] validated
+		- [x] validated
 	* Genome Map Data: /brapi/v1/maps/{mapDbId}/positions?linkageGroupId={linkageGroupId}&linkageGroupId={linkageGroupId}&pageSize={pageSize}&page={page}
-		- [X] validated
+		- x] validated
 	* Genome Map Data by range on linkageGroup: /brapi/v1/maps/{mapDbId}/positions/{linkageGroupName}?min={min}&max={max}&pageSize={pageSize}&page={page} 
-		- [X] validated
+		- [x] validated
 
 
 ### Germplasm: OK
@@ -34,7 +34,7 @@
 		- [x] validated
 		- [x] validated
 	* Germplasm attribute values by germplasmDbId: /brapi/v1/germplasm/{germplasmDbId}/attributes?attributeList={attributeDbId},{attributeDbId}&pageSize={pageSize}&page={page}
-		- [X] validated
+		- [x] validated
 
 
 ### GermplasmAttributes: OK
