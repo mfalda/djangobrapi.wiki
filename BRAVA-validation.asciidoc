@@ -151,5 +151,5 @@
 	* Get Trial By Id: /brapi/v1/trials/{trialDbId}
 		- [x] validated
 	* Get List of Trial Summaries: /brapi/v1/trials?programDbId={programDbId}&locationDbId={locationDbId}&pageSize={pageSize}&page={page}&active={active}&sortBy={sortBy}&sortOrder={sortOrder}
-		- [ ] validated: at least one study is needed
+		- [x] validated
 
