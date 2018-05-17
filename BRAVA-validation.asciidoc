@@ -10,19 +10,19 @@
 		- [x] validated
 
 
-### GenomicMaps: NO
+### GenomicMaps: OK
 
 	* List of Genome Maps: /brapi/v1/maps?species={speciesId}&pageSize={pageSize}&page={page}&type={type}
 		- [x] validated
 	* Genome Map Details: maps/{mapDbId}
-		- [ ] validated: other fields outside "data"
+		- [X] validated
 	* Genome Map Data: /brapi/v1/maps/{mapDbId}/positions?linkageGroupId={linkageGroupId}&linkageGroupId={linkageGroupId}&pageSize={pageSize}&page={page}
-		- [ ] validated
+		- [X] validated
 	* Genome Map Data by range on linkageGroup: /brapi/v1/maps/{mapDbId}/positions/{linkageGroupName}?min={min}&max={max}&pageSize={pageSize}&page={page} 
-		- [>] validated
+		- [X] validated
 
 
-### Germplasm: ~OK
+### Germplasm: OK
 
 	* Germplasm Details by germplasmDbId: /brapi/v1/germplasm/{germplasmDbId}
 		- [x] validated
@@ -34,7 +34,7 @@
 		- [x] validated
 		- [x] validated
 	* Germplasm attribute values by germplasmDbId: /brapi/v1/germplasm/{germplasmDbId}/attributes?attributeList={attributeDbId},{attributeDbId}&pageSize={pageSize}&page={page}
-		- [ ] validated: the germplasmDbId key outside "data" is missing
+		- [X] validated
 
 
 ### GermplasmAttributes: OK
