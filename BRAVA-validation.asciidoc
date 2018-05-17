@@ -146,7 +146,7 @@
 		- [x] validated
 
 
-### Trials: ~OK
+### Trials: OK
 
 	* Get Trial By Id: /brapi/v1/trials/{trialDbId}
 		- [x] validated
