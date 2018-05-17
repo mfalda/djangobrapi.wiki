@@ -17,7 +17,7 @@
 	* Genome Map Details: maps/{mapDbId}
 		- [x] validated
 	* Genome Map Data: /brapi/v1/maps/{mapDbId}/positions?linkageGroupId={linkageGroupId}&linkageGroupId={linkageGroupId}&pageSize={pageSize}&page={page}
-		- x] validated
+		- [x] validated
 	* Genome Map Data by range on linkageGroup: /brapi/v1/maps/{mapDbId}/positions/{linkageGroupName}?min={min}&max={max}&pageSize={pageSize}&page={page} 
 		- [x] validated
 
