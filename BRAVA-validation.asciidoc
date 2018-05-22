@@ -53,29 +53,30 @@
 		- [x] validated
 
 
-### Markerprofiles: NO
+### Markerprofiles: OK
 
 	* Allele Matrices: /brapi/v1/allelematrices?studyDbId={studyDbId}
 		- [ ] validated
 	* MarkerProfile Allele Matrix: /brapi/v1/allelematrix-search?unknownString=&sepPhased=&sepUnphased=&expandHomozygotes=&matrixDbId=&markerprofileDbId=100&markerprofileDbId=101&markerDbId=322&markerDbId=418&format=&pageSize=&page= & [POST]
-		- [ ] validated
-		- [ ] validated
+		- [x] validated
+		- [x] validated
 	* Markerprofile data: /brapi/v1/markerprofiles/{markerprofileDbId}?unknownString=&sepPhased=&sepUnphased=&expandHomozygotes=&pageSize=&page={page}
-		- [ ] validated
+		- [x] validated
 	* Markerprofile search: /brapi/v1/markerprofiles?germplasm={germplasmDbId}&studyDbId={studyDbId}&sample={sampleDbId}&extract={extractDbId}&method={methodDbId}&pageSize={pageSize}&page={page} & [POST]
 		- [ ] validated
 		- [ ] validated
 
 
-### Markers: NO
+### Markers: NO (?)
 
 	* Marker Details by markerDbId: /brapi/v1/markers/{markerDbId}
+		[>] validated: missing required resource (?)
 	* Markers Search: /brapi/v1/markers?name={name}&type={type}&matchMethod={matchMethod}&include={synonyms}&pageSize={pageSize}&page={page} & [POST]
-		- [>] validated
-		- [>] validated
+		- [x] validated
+		- [x] validated
 
 
-### ObservationVariables: ~OK
+### ObservationVariables: OK
 
 	* Variable data type list: /brapi/v1/variables/datatypes&pageSize={pageSize}&page={page}
 		- [x] validated
@@ -86,7 +87,7 @@
 	* Variable ontology list: /brapi/v1/ontologies?page={page}&pageSize={pageSize}
 		- [x] validated
 	* Variable search: /brapi/v1/variables-search [POST]
-		- [>] validated
+		- [x] validated
 
 
 ### Phenotypes: OK
@@ -99,43 +100,40 @@
 
 	* Program list: /brapi/v1/programs?programName={programName}&abbreviation={abbreviation}&pageSize={pageSize}&page={page}
 		- [x] validated
-	* Program Search: /brapi/v1/programs-search [POST]
 
 
 ### Samples: NO
 
 	* List samples: /brapi/v1/samples-search{?sampleDbId}{?observationUnitDbId}{?plateDbId}{?germplasmDbId}] & [POST]
-		- [>] validated
-		- [>] validated
+		- [>] validated: not in calls (?)
+		- [>] validated: not in calls (?)
 	* Retrieve sample metadata: /brapi/v1/samples/{sampleId}
-		- [>] validated
+		- [>] validated: missing required resources (?)
 
 
-### Studies: NO
+### Studies: OK
 
 	* Get Observation Units by observation variable ids: /brapi/v1/studies/{studyDbId}/observations?observationVariableDbIds={observationVariableDbIds}&pageSize={pageSize}&page={page}
-		- [ ] validated
+		- [x] validated (the required **obserationDbId** property is misspelled)
 	* List Observation Levels: /brapi/v1/observationLevels?&pageSize={pageSize}&page={page}
 		- [ ] validated
 	* List Seasons: /brapi/v1/seasons?year={year}&pageSize={pageSize}&page={page}
 		- [x] validated
 	* Search Studies: /brapi/v1/studies-search?studyType={studyType}&seasonDbId={seasonDbId}&locationDbId={locationDbId}&programDbId={programDbId}&germplasmDbIds={germplasmDbIds}&observationVariableDbIds={observationVariableDbIds}&pageSize={pageSize}&page={page}&active={active}&sortBy={sortBy}&sortOrder={sortOrder} & [POST]
 		- [x] validated
-		- [>] validated
+		- [x] validated
 	* List Study Types: /brapi/v1/studyTypes?pageSize={pageSize}&page={page}
 		- [x] validated
 	* Observation Unit Details: /brapi/v1/studies/{studyDbId}/observationunits?observationLevel={observationLevel}&pageSize={pageSize}&page={page}
-		- [ ] validated
+		- [x] validated (the requirements that X and Y must be strings are **inconsistent**)
 	* Plot Layout Details: /brapi/v1/studies/{studyDbId}/layout?pageSize={pageSize}&page={page}
-		- [ ] validated
+		- [x] validated
 	* Study Details: /brapi/v1/studies/{studyDbId}
-		- [ ] validated
+		- [x] validated
 	* Study Germplasm Details: /brapi/v1/studies/{studyDbId}/germplasm?pageSize={pageSize}&page={page} (similar to List Germplasm, just constrained by study, which is NOT a field of Germplasm)
-		- [ ] validated
-	* Study Observation Units as a Table: /brapi/v1/studies/{studyDbId}/table (similar to Phenotype or Study Plot Layout)
-		- [ ] validated 
+		- [x] validated
 	* Study Observation Variables: /brapi/v1/studies/{studyDbId}/observationVariables (similar to List Variables, just constrained by study, related to studyObsUnit)
-		- [ ] validated
+		- [x] validated
 
 
 ### Traits: OK
